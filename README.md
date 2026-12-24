@@ -122,7 +122,7 @@ DT073/
 ├── scripts/                     # Các script thực thi từng bước
 ├── tests/                       # 74 bài kiểm thử tự động (Unit / Integration / Negative)
 ├── data/                        # MANIFEST.json, processed/ (parquet + summary + SHA-256), reports/
-├── results/                     # env.json, eda/, validate_online.json, label_audit/, experiments/, evaluation/
+├── results/                     # env.json, eda/, figures/, tables/, label_audit/, experiments/, evaluation/
 ├── PREREGISTRATION.md           # Đăng ký trước giả thuyết, ma trận thí nghiệm & tiêu chí thành công
 ├── THREAT_MODEL.md              # Mô hình mối đe dọa, rò rỉ, quyền riêng tư & ranh giới tin cậy
 ├── mapping_paper.md             # Bảng ánh xạ định lượng kết quả với bài khảo sát Liang et al. (2025)
@@ -142,3 +142,30 @@ DT073/
 - [x] **Bước 6** – Hoàn tất 24 lần chạy ma trận thí nghiệm `E0..E7 × 3 seed` (`results/experiments/`)
 - [x] **Bước 7** – Đánh giá thống kê Bootstrap CI 95%, Paired Bootstrap, McNemar, ma trận nhầm lẫn, phân tích 50 mẫu lỗi (`results/evaluation/`) & cập nhật `mapping_paper.md`
 - [x] **Bước 8** – Đóng gói tái lập (`run_all.ps1`, `scripts/demo_predict.py`, `README.md`, báo cáo đầy đủ)
+
+---
+
+## 7. Tài nguyên Hình ảnh, Sơ đồ và Bảng biểu Đối chiếu với Báo cáo Word
+
+Toàn bộ hình ảnh, sơ đồ kiến trúc, công thức và bảng số liệu chèn trong báo cáo tiểu luận `.docx` đều được lưu đồng bộ trong kho mã nguồn này để đối chiếu trực tiếp:
+
+- **Hình ảnh, sơ đồ và công thức (`results/figures/` — 15 tệp PNG):**
+  - `Hinh_1_1_xu_huong_hieu_nang_mo_hinh.png` — Hình 1.1: Xu hướng hiệu năng các mô hình phát hiện lỗ hổng tiêu biểu
+  - `Hinh_3_1_trung_lap_va_phan_bo_do_dai.png` — Hình 3.1: Tỷ lệ mã trùng lặp 3 mức và phân bố độ dài đoạn mã
+  - `Hinh_3_2_kien_truc_hai_nhanh_E5.png` — Hình 3.2: Sơ đồ kiến trúc hai nhánh của mô hình E5 và tầng giải thích XAI
+  - `Hinh_3_3_cong_thuc_softmax.png` — Hình 3.3: Công thức hàm Softmax cho phân loại 17 lớp CWE
+  - `Hinh_3_4_ham_mat_mat_cross_entropy_L2.png` — Hình 3.4: Hàm mất mát Cross-Entropy cân bằng trọng số lớp kèm điều chuẩn L2
+  - `Hinh_4_1_duong_cong_ROC_va_PR_E5.png` — Hình 4.1: Đường cong ROC và Độ chính xác – Độ phủ của mô hình E5
+  - `Hinh_4_2_so_sanh_F1_17_lop_CWE.png` — Hình 4.2: So sánh điểm F1 trên từng loại lỗi CWE giữa E3 và E5
+  - `Hinh_4_3_kiem_dinh_bootstrap_mcnemar.png` — Hình 4.3: Kiểm định Bootstrap 95% và McNemar qua 3 lần chạy
+  - `Hinh_4_4_phan_bo_do_dai_va_ro_ri_du_lieu.png` — Hình 4.4: Phân bố độ dài 3 tập và mức thổi phồng Macro-F1 khi rò rỉ dữ liệu
+  - `Hinh_4_5_hieu_chuan_xac_suat_E5.png` — Hình 4.5: Biểu đồ hiệu chuẩn độ tin cậy xác suất của mô hình E5
+  - `Hinh_4_6_do_on_dinh_3_lan_chay.png` — Hình 4.6: Độ ổn định các chỉ số của E5 qua 3 lần chạy và so sánh E3–E7
+  - `Hinh_4_7_hieu_nang_theo_do_dai_doan_ma.png` — Hình 4.7: Hiệu năng của mô hình E5 theo 5 nhóm độ dài đoạn mã
+  - `Hinh_4_8_ma_tran_nham_lan_E5_seed42.png` — Hình 4.8: Ma trận nhầm lẫn chuẩn hóa theo hàng của mô hình E5 (cũng lưu tại `results/evaluation/cm_E5_seed42.png`)
+  - `Hinh_4_9_xai_che_khuat_tu_khoa_XSS.png` — Hình 4.9: Giải thích hậu kiểm bằng che khuất từ khóa trên mẫu XSS CWE-79
+  - `Hinh_4_10_xai_trong_so_cuc_bo_toan_cuc.png` — Hình 4.10: Đóng góp cục bộ mẫu XSS và trọng số toàn cục ở 4 loại lỗi CWE
+- **Bảng biểu tổng hợp và số liệu gốc:**
+  - `results/tables/Thanh_Qua_Du_Lieu_DT073.xlsx` — Bảng tính tổng hợp trực quan 6 sheet (phễu lọc dữ liệu, 17 lớp CWE, 9 ngôn ngữ & chống rò rỉ, 85 cặp mã trước/sau sửa tiêu biểu, kết quả E0–E7 và danh mục 17.642 mẫu sạch).
+  - `results/evaluation/*.csv` — Các bảng kết quả chi tiết (`table_main_results.csv`, `table_hypothesis_tests.csv`, `per_class_E3_vs_E5_seed42.csv`, `per_seed_results_with_ci.csv`, `error_analysis_50.csv`, `top_confused_cwe_pairs_E5_seed42.csv`).
+  - `results/eda/` — 6 biểu đồ và báo cáo phân tích khám phá dữ liệu 2 tầng (`A1_languages.png` đến `B4_duplicates.png`, `EDA_A.md`, `EDA_B.md`).
