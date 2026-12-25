@@ -24,12 +24,12 @@
 | cwe_classification | 12,198 |
 | repository | 4,249 |
 
-CVE trong `fixes`: **11,873** · commit: **12,103** · repo: **4,249**
+CVE trong `fixes`: **11,873** , commit: **12,103** , repo: **4,249**
 
 ## Nhãn CWE
 
 - Số CWE khác nhau: **272**; CVE có nhãn CWE: **11,873**
-- `NVD-CWE-Other`: 301 CVE · `NVD-CWE-noinfo`: 1,162 CVE
+- `NVD-CWE-Other`: 301 CVE , `NVD-CWE-noinfo`: 1,162 CVE
 - CVE **chỉ** có nhãn không cụ thể: **1,458** (12.3%)
 - CVE trong `fixes` không có CWE: 0
 - Số CWE / CVE: {1: 11568, 2: 287, 3: 16, 4: 2}
@@ -68,7 +68,7 @@ CVE trong `fixes`: **11,873** · commit: **12,103** · repo: **4,249**
 - Commit không có file_change: 918
 - Cùng hash xuất hiện ở nhiều repo (fork): 4
 - Merge commit: 908
-- Số file / commit: {'p50': 2, 'p90': 6, 'p99': 38, 'max': 2142} · commit > 10 file (nghi tangled): 595
+- Số file / commit: {'p50': 2, 'p90': 6, 'p99': 38, 'max': 2142} , commit > 10 file (nghi tangled): 595
 
 | Repo | Số commit |
 |---|---:|

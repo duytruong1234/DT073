@@ -1,4 +1,4 @@
-"""Tính lại Macro-F1 / Top-3 của 24 lần chạy (E0..E7 × 3 seed) trực tiếp từ dự đoán thô
+"""Tính lại Macro-F1 / Top-3 của 24 lần chạy (E0..E7 x 3 seed) trực tiếp từ dự đoán thô
 `results/experiments/<Exp>/seed_<s>/predictions.csv` và so với `metrics.json`; kèm kiểm định
 McNemar chính xác (E5 vs E3) trên cùng tập test. Không cần CSDL 12,7 GB.
 

@@ -1,9 +1,9 @@
 """Bước 5f - Mô hình phân loại CWE (Dummy, TF-IDF + LogisticRegression, LinearSVC, LightGBM)
-và hàm tính đầy đủ các metric theo đăng ký trước (PREREGISTRATION.md §3, §5).
+và hàm tính đầy đủ các metric theo đăng ký trước (PREREGISTRATION.md Muc 3, Muc 5).
 
 Quy tắc bắt buộc:
   * TF-IDF chỉ được fit trên tập train (không bao giờ fit trên val/test).
-  * Siêu tham số (C ∈ {0.1, 1.0, 10.0}) chỉ chọn trên tập val theo Macro-F1.
+  * Siêu tham số (C in {0.1, 1.0, 10.0}) chỉ chọn trên tập val theo Macro-F1.
   * Tập test chỉ được dự đoán đúng 1 lần sau khi đã chốt mô hình trên val.
 """
 from __future__ import annotations
@@ -29,7 +29,7 @@ def make_vectorizer(
     min_df: int = 2,
     ngram_range: tuple[int, int] = (1, 2),
 ) -> TfidfVectorizer:
-    """TF-IDF đúng cấu hình đã đăng ký trước trong PREREGISTRATION.md §3."""
+    """TF-IDF đúng cấu hình đã đăng ký trước trong PREREGISTRATION.md Muc 3."""
     return TfidfVectorizer(
         token_pattern=r"\S+",
         lowercase=False,
@@ -141,7 +141,7 @@ def fit_tuned_logreg(
     c_grid: tuple[float, ...] = (0.1, 1.0, 10.0),
     seed: int = 42,
 ) -> tuple[LogisticRegression, dict]:
-    """Chọn C ∈ {0.1, 1.0, 10.0} chỉ dựa trên Macro-F1 của tập val."""
+    """Chọn C in {0.1, 1.0, 10.0} chỉ dựa trên Macro-F1 của tập val."""
     classes = sorted(set(y_train))
     best_clf = None
     best_c = None
@@ -177,7 +177,7 @@ def fit_tuned_e6(
     seed: int = 42,
     run_lgbm: bool = True,
 ) -> tuple[object, dict]:
-    """E6 (Biến thể mô hình): thử LinearSVC (C ∈ {0.1, 1.0, 10.0}) và LightGBM (early stopping trên val),
+    """E6 (Biến thể mô hình): thử LinearSVC (C in {0.1, 1.0, 10.0}) và LightGBM (early stopping trên val),
     chọn mô hình có Macro-F1 cao nhất trên tập val (không nhìn tập test).
     """
     classes = sorted(set(y_train))

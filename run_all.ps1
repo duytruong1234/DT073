@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Bước 8 – Script tái lập toàn bộ pipeline Đề tài DT073 (CVEfixes v1.0.8 -> Hunks -> CWE Classification).
+    Bước 8 - Script tái lập toàn bộ pipeline Đề tài DT073 (CVEfixes v1.0.8 -> Hunks -> CWE Classification).
 .DESCRIPTION
     Chạy tuần tự các bước từ kiểm tra dữ liệu gốc, dựng SQLite DB (nếu chưa có), chạy kiểm thử pytest,
     dựng tập dữ liệu tái lập (hunks.parquet + splits.parquet), huấn luyện ma trận thí nghiệm E0..E7 (3 seed),

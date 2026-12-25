@@ -88,7 +88,7 @@ def _leaves(node):
 def tokenize(code: str, lang: str | None, rename: bool = True, keep_comments: bool = False) -> list[str]:
     """Tách token có chuẩn hóa.
 
-    rename=True: định danh -> ID1, ID2… theo thứ tự xuất hiện (cùng tên -> cùng ký hiệu);
+    rename=True: định danh -> ID1, ID2... theo thứ tự xuất hiện (cùng tên -> cùng ký hiệu);
                  chuỗi -> STR; số -> NUM.
     """
     if not code:

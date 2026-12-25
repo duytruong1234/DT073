@@ -1,4 +1,4 @@
-# Bước 2 – Chuẩn bị dữ liệu CVEfixes (chạy lại từ đầu được, có resume)
+# Bước 2 - Chuẩn bị dữ liệu CVEfixes (chạy lại từ đầu được, có resume)
 #   powershell -ExecutionPolicy Bypass -File scripts\run_step2.ps1
 $ErrorActionPreference = "Stop"
 $py = if (Test-Path ".venv\Scripts\python.exe") { ".venv\Scripts\python.exe" } else { "python" }

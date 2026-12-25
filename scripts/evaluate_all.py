@@ -1,8 +1,8 @@
 """Bước 7 - Tổng hợp đánh giá toàn diện (M0..M6):
   * Bootstrap CI 95% (1 000 lần) cho mọi (Exp, seed)
-  * Mean ± std qua 3 seed + kiểm tra độ ổn định (M3: std <= 0.02)
-  * Paired bootstrap ΔMacro-F1 + kiểm định McNemar cho M1 (E3 vs E0), M2 (E5 vs E3), Ablation (E4 vs E3, E5 vs E4, E6 vs E5)
-  * Independent bootstrap ΔMacro-F1 cho M5 / RQ4 (E2 vs E3) và RQ2 (E1 vs E2)
+  * Mean +/- std qua 3 seed + kiểm tra độ ổn định (M3: std <= 0.02)
+  * Paired bootstrap Delta Macro-F1 + kiểm định McNemar cho M1 (E3 vs E0), M2 (E5 vs E3), Ablation (E4 vs E3, E5 vs E4, E6 vs E5)
+  * Independent bootstrap Delta Macro-F1 cho M5 / RQ4 (E2 vs E3) và RQ2 (E1 vs E2)
   * Biểu đồ ma trận nhầm lẫn (E3, E5) + phân tích cặp CWE cha-con + 50 mẫu lỗi của E5 (seed 42) (M6)
 """
 from __future__ import annotations
@@ -132,7 +132,7 @@ def main():
     df_runs = pd.DataFrame(per_run_rows)
     df_runs.to_csv(os.path.join(args.out, "per_seed_results_with_ci.csv"), index=False, encoding="utf-8")
 
-    # 2. Tổng hợp Mean ± Std qua 3 seed (M3)
+    # 2. Tổng hợp Mean +/- Std qua 3 seed (M3)
     agg_rows = []
     for e in exps:
         sub = df_runs[df_runs["exp"] == e]
@@ -146,16 +146,16 @@ def main():
             "role": sub["role"].iloc[0],
             "macro_f1_mean": round(mf1_mean, 4),
             "macro_f1_std": round(mf1_std, 4),
-            "macro_f1_str": f"{mf1_mean:.4f} ± {mf1_std:.4f}",
+            "macro_f1_str": f"{mf1_mean:.4f} +/- {mf1_std:.4f}",
             "weighted_f1_mean": round(wf1_mean, 4),
             "weighted_f1_std": round(wf1_std, 4),
-            "weighted_f1_str": f"{wf1_mean:.4f} ± {wf1_std:.4f}",
+            "weighted_f1_str": f"{wf1_mean:.4f} +/- {wf1_std:.4f}",
             "mcc_mean": round(mcc_mean, 4),
             "mcc_std": round(mcc_std, 4),
-            "mcc_str": f"{mcc_mean:.4f} ± {mcc_std:.4f}",
+            "mcc_str": f"{mcc_mean:.4f} +/- {mcc_std:.4f}",
             "top3_acc_mean": round(t3_mean, 4),
             "top3_acc_std": round(t3_std, 4),
-            "top3_acc_str": f"{t3_mean:.4f} ± {t3_std:.4f}",
+            "top3_acc_str": f"{t3_mean:.4f} +/- {t3_std:.4f}",
             "accuracy_mean": round(acc_mean, 4),
             "accuracy_std": round(acc_std, 4),
             "stable_m3": bool(mf1_std <= 0.02),

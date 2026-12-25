@@ -1,5 +1,5 @@
-"""Bước 6 - Chạy toàn bộ ma trận thí nghiệm có kiểm soát (E0..E7 × 3 seed = 24 lần chạy)
-theo đúng đăng ký trước trong PREREGISTRATION.md §3, §5, §6.
+"""Bước 6 - Chạy toàn bộ ma trận thí nghiệm có kiểm soát (E0..E7 x 3 seed = 24 lần chạy)
+theo đúng đăng ký trước trong PREREGISTRATION.md Muc 3, Muc 5, Muc 6.
 
     .venv\\Scripts\\python scripts/run_experiments.py
 

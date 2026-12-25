@@ -3,11 +3,11 @@
 1) Lấy mẫu:   python scripts/label_audit.py sample --n 200 --seed 42
    -> results/label_audit/audit_sheet_A.csv, audit_sheet_B.csv (cùng mẫu, mỗi người 1 file, KHÔNG xem bài nhau)
 2) Hai người chấm độc lập, điền 2 cột:
-      relevant  : 1 = hunk liên quan trực tiếp tới việc sửa lỗ hổng, 0 = không (refactor, test, docs…), ? = không rõ
+      relevant  : 1 = hunk liên quan trực tiếp tới việc sửa lỗ hổng, 0 = không (refactor, test, docs...), ? = không rõ
       cwe_ok    : 1 = nhãn CWE phù hợp với thay đổi, 0 = không phù hợp, ? = không rõ
    Mô tả CWE xem cột cwe_name. KHÔNG chạy mã trong hunk.
 3) Tính kết quả: python scripts/label_audit.py score
-   -> results/label_audit/audit_result.json (tỷ lệ đúng, Cohen's κ, theo từng CWE)
+   -> results/label_audit/audit_result.json (tỷ lệ đúng, Cohen's kappa, theo từng CWE)
 """
 import argparse
 import json
@@ -34,7 +34,7 @@ def sample(args, cfg):
     pool = hk[hk["in_topk"] & hk["is_rep_near"]]
     k = pool["label"].nunique()
     per = max(1, args.n // k)
-    s = pool.groupby("label").sample(n=per, random_state=args.seed)   # mỗi lớp top-K có ≥ 500 hunk
+    s = pool.groupby("label").sample(n=per, random_state=args.seed)   # mỗi lớp top-K có >= 500 hunk
     if len(s) < args.n:  # bù cho đủ n
         rest = pool.drop(s.index).sample(args.n - len(s), random_state=args.seed)
         s = pd.concat([s, rest])

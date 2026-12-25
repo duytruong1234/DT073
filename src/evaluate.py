@@ -1,4 +1,4 @@
-"""Bước 7 - Thống kê thực nghiệm: Bootstrap CI 95% (1 000 lần), Paired Bootstrap ΔMacro-F1,
+"""Bước 7 - Thống kê thực nghiệm: Bootstrap CI 95% (1 000 lần), Paired Bootstrap Delta Macro-F1,
 kiểm định McNemar, phân tích cặp CWE cha-con và phân loại nguyên nhân lỗi (M0..M6).
 """
 from __future__ import annotations
@@ -59,7 +59,7 @@ def paired_bootstrap_delta(
     n_boot: int = 1000,
     seed: int = 42,
 ) -> dict:
-    """Paired bootstrap CI 95% (1 000 lần) cho ΔMacro-F1 = Macro-F1(B) - Macro-F1(A) trên cùng tập test."""
+    """Paired bootstrap CI 95% (1 000 lần) cho Delta Macro-F1 = Macro-F1(B) - Macro-F1(A) trên cùng tập test."""
     y_true = np.asarray(y_true)
     pred_a = np.asarray(pred_a)
     pred_b = np.asarray(pred_b)
@@ -104,7 +104,7 @@ def independent_bootstrap_delta(
     n_boot: int = 1000,
     seed: int = 42,
 ) -> dict:
-    """Bootstrap CI 95% cho ΔMacro-F1 = Macro-F1(B) - Macro-F1(A) khi 2 phép chia có tập test khác nhau (VD: E2 vs E3)."""
+    """Bootstrap CI 95% cho Delta Macro-F1 = Macro-F1(B) - Macro-F1(A) khi 2 phép chia có tập test khác nhau (VD: E2 vs E3)."""
     y_true_a, pred_a = np.asarray(y_true_a), np.asarray(pred_a)
     y_true_b, pred_b = np.asarray(y_true_b), np.asarray(pred_b)
     if classes is None:

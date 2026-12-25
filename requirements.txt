@@ -30,7 +30,7 @@ seaborn==0.13.2
 # Kiểm thử tự động
 pytest==9.0.3
 
-# (Tùy chọn – biến thể Transformer/CodeBERT khi chạy trên máy có GPU)
+# (Tùy chọn - biến thể Transformer/CodeBERT khi chạy trên máy có GPU)
 # torch
 # transformers
 # datasets

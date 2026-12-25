@@ -1,7 +1,7 @@
 """Bước 5e - Chia train/val/test chống rò rỉ (phục vụ RQ4: random vs project vs time).
 
 Nhóm rò rỉ (`leak_group`) = thành phần liên thông nối các mẫu có chung:
-    repo (kể cả fork) · CVE · cụm gần trùng (dup_near)
+    repo (kể cả fork) , CVE , cụm gần trùng (dup_near)
 -> split "project" đảm bảo KHÔNG nhóm nào nằm ở cả train và test (mạnh hơn chỉ group theo repo,
    vì cùng CVE được sửa ở nhiều fork - đã thấy trong CVEfixes, VD CVE-2008-1897 ở 8 fork Asterisk).
 
@@ -80,7 +80,7 @@ def split_project(df, label_col, groups, test_size, val_size, seed):
 
 
 def split_time(df, groups, cutoff_year, val_size, seed):
-    """train/val: năm < cutoff; test: năm ≥ cutoff. Mẫu test thuộc nhóm đã có trong train -> 'drop'."""
+    """train/val: năm < cutoff; test: năm >= cutoff. Mẫu test thuộc nhóm đã có trong train -> 'drop'."""
     year = pd.to_numeric(df["year"], errors="coerce")
     out = np.where(year >= cutoff_year, "test", "train").astype(object)
     rng = np.random.default_rng(seed)

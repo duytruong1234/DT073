@@ -1,7 +1,7 @@
 # EDA - Giai đoạn A (cấp file)
 
 ## A1. Chọn ngôn ngữ
-Quy tắc: Ngôn ngữ LẬP TRÌNH, có grammar tree-sitter, ≥ 1 500 file_change trong CVEfixes.
+Quy tắc: Ngôn ngữ LẬP TRÌNH, có grammar tree-sitter, >= 1 500 file_change trong CVEfixes.
 
 | lang | files | commits | programming | tree_sitter | selected |
 |---|---|---|---|---|---|
@@ -48,7 +48,7 @@ Phân vị số file mã nguồn/commit: {'p50': 1.0, 'p75': 3.0, 'p90': 5.0, 'p
 | 30 | 23,853 | 0.795 | 0.991 |
 | 50 | 25,081 | 0.836 | 0.995 |
 | 100 | 27,156 | 0.905 | 0.998 |
-| ∞ | 30,005 | 1.000 | 1.000 |
+| inf | 30,005 | 1.000 | 1.000 |
 
 **Chọn ngưỡng = 9 file mã nguồn.** Quy tắc cũ (>10 file bất kỳ) loại 11,817 / 30,005 file ứng viên; quy tắc mới loại 11,360.
 

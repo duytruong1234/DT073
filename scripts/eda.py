@@ -41,13 +41,13 @@ NON_PROGRAMMING = {"Markdown", "HTML", "CSS", "JSON", "YAML", "XML", "Text", "un
                    "SQL", "Makefile", "Dockerfile", "reStructuredText", "INI", "TOML", "SVG", "Jupyter Notebook"}
 
 RULES = {
-    "languages": "Ngôn ngữ LẬP TRÌNH, có grammar tree-sitter, ≥ 1 500 file_change trong CVEfixes",
+    "languages": "Ngôn ngữ LẬP TRÌNH, có grammar tree-sitter, >= 1 500 file_change trong CVEfixes",
     "min_files_per_language": 1500,
     "tangled": "Ngưỡng = phân vị 95 của số file MÃ NGUỒN mỗi commit (loại 5% commit lớn nhất)",
     "tangled_quantile": 0.95,
-    "top_k": "Giữ CWE có ≥ 500 hunk đại diện (≈ ≥ 100 mẫu/lớp trong test 20%)",
+    "top_k": "Giữ CWE có >= 500 hunk đại diện (~ >= 100 mẫu/lớp trong test 20%)",
     "min_hunks_per_class": 500,
-    "time_cutoff": "Năm nhỏ nhất sao cho phần hunk có nhãn từ năm đó trở đi ≤ 25% và gần 20% nhất",
+    "time_cutoff": "Năm nhỏ nhất sao cho phần hunk có nhãn từ năm đó trở đi <= 25% và gần 20% nhất",
     "time_test_target": 0.20,
 }
 
@@ -102,7 +102,7 @@ def stage_a(cfg):
     q = float(per_commit.quantile(RULES["tangled_quantile"]))
     thr = int(np.ceil(q))
     grid = [1, 2, 3, 5, 8, 10, 15, 20, 30, 50, 100, 10 ** 9]
-    curve = [{"max_code_files": (g if g < 10 ** 9 else "∞"),
+    curve = [{"max_code_files": (g if g < 10 ** 9 else "inf"),
               "files_kept": int((sel["n_code_files_in_commit"] <= g).sum()),
               "pct_files_kept": round(float((sel["n_code_files_in_commit"] <= g).mean()), 4),
               "pct_commits_kept": round(float((per_commit <= g).mean()), 4)} for g in grid]
@@ -205,7 +205,7 @@ def stage_b(cfg, run_dir):
     plt.figure(figsize=(7, 3.5)); plt.hist(np.clip(size, 0, 120), bins=60); plt.yscale("log")
     plt.xlabel("Số dòng / hunk (cắt ở 120)"); savefig("B3_hunk_size.png")
     md += ["## B3. Kích thước hunk", "", f"- Phân vị số dòng: {res['hunk_size']}",
-           f"- Chỉ thêm dòng: {res['hunk_kind']['add_only']:,} · chỉ xóa: {res['hunk_kind']['delete_only']:,} · cả hai: {res['hunk_kind']['both']:,}",
+           f"- Chỉ thêm dòng: {res['hunk_kind']['add_only']:,} , chỉ xóa: {res['hunk_kind']['delete_only']:,} , cả hai: {res['hunk_kind']['both']:,}",
            "", "![](B3_hunk_size.png)", ""]
 
     # B4. Trùng lặp & xung đột nhãn

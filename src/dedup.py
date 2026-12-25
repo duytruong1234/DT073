@@ -2,11 +2,11 @@
 
   exact      : trùng nguyên văn before+after
   normalized : trùng sau chuẩn hóa tree-sitter (bỏ comment/khoảng trắng, đổi định danh)
-  near       : gần trùng - MinHash LSH trên shingle token chuẩn hóa, Jaccard ≥ ngưỡng
+  near       : gần trùng - MinHash LSH trên shingle token chuẩn hóa, Jaccard >= ngưỡng
 
 Mỗi mức gán `dup_<level>` = id cụm (= hunk đại diện). Đại diện được chọn TẤT ĐỊNH:
 commit sớm nhất, rồi hunk_id nhỏ nhất (bản sửa gốc trước các bản fork/cherry-pick).
-Các mức lồng nhau: exact ⊆ normalized ⊆ near.
+Các mức lồng nhau: exact <= normalized <= near.
 """
 from __future__ import annotations
 
@@ -94,7 +94,7 @@ def deduplicate(df: pd.DataFrame, norm_before: str = "norm_before", norm_after: 
     out["dup_exact"] = _assign(out, exact_key, order)
     if "normalized" in levels or "near" in levels:
         norm_key = (out[norm_before].fillna("") + "\x00" + out[norm_after].fillna("")).map(_sha1)
-        # lồng nhau: exact ⊆ normalized
+        # lồng nhau: exact <= normalized
         uf = UnionFind(sorted(set(norm_key) | set(exact_key)))
         for a, b in zip(exact_key, norm_key):
             uf.union(a, b)

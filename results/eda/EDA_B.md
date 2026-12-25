@@ -1,7 +1,7 @@
 # EDA - Giai đoạn B (cấp hunk)
 
 ## B1. Top-K CWE & mất cân bằng lớp
-Quy tắc: Giữ CWE có ≥ 500 hunk đại diện (≈ ≥ 100 mẫu/lớp trong test 20%).
+Quy tắc: Giữ CWE có >= 500 hunk đại diện (~ >= 100 mẫu/lớp trong test 20%).
 
 - Hunk đại diện có nhãn cụ thể: 30,021; số CWE: 213
 - Top-10 phủ 45.5%, top-20 phủ 63.1%
@@ -32,7 +32,7 @@ Quy tắc: Giữ CWE có ≥ 500 hunk đại diện (≈ ≥ 100 mẫu/lớp tro
 ![](B1_cwe_topk.png)
 
 ## B2. Mốc time split
-Quy tắc: Năm nhỏ nhất sao cho phần hunk có nhãn từ năm đó trở đi ≤ 25% và gần 20% nhất.
+Quy tắc: Năm nhỏ nhất sao cho phần hunk có nhãn từ năm đó trở đi <= 25% và gần 20% nhất.
 
 **Chọn cutoff = 2023** -> test chiếm 16.1% hunk top-K.
 
@@ -41,7 +41,7 @@ Quy tắc: Năm nhỏ nhất sao cho phần hunk có nhãn từ năm đó trở 
 ## B3. Kích thước hunk
 
 - Phân vị số dòng: {'p50': 10.0, 'p90': 27.0, 'p99': 93.0}
-- Chỉ thêm dòng: 13,359 · chỉ xóa: 1,991 · cả hai: 24,904
+- Chỉ thêm dòng: 13,359 , chỉ xóa: 1,991 , cả hai: 24,904
 
 ![](B3_hunk_size.png)
 

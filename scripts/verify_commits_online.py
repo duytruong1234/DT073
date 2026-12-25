@@ -28,7 +28,7 @@ def main():
     ap.add_argument("--db", default=None)
     ap.add_argument("--n", type=int, default=100)
     ap.add_argument("--seed", type=int, default=42)
-    ap.add_argument("--exclude-large", action="store_true", help="Bỏ repo rất lớn (linux…) để chạy nhanh")
+    ap.add_argument("--exclude-large", action="store_true", help="Bỏ repo rất lớn (linux...) để chạy nhanh")
     ap.add_argument("--out", default=os.path.join("results", "validate_online.json"))
     args = ap.parse_args()
     cfg = load_config()

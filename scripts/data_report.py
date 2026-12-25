@@ -139,14 +139,14 @@ def to_markdown(r, manifest):
               ""]
     L += ["## Số dòng theo bảng", "", "| Bảng | Số dòng |", "|---|---:|"]
     L += [f"| {t} | {n:,} |" for t, n in r["row_counts"].items()]
-    L += ["", f"CVE trong `fixes`: **{r['n_cve_in_fixes']:,}** · commit: **{r['n_commits_in_fixes']:,}** · "
+    L += ["", f"CVE trong `fixes`: **{r['n_cve_in_fixes']:,}** , commit: **{r['n_commits_in_fixes']:,}** , "
           f"repo: **{r['n_repos_in_fixes']:,}**", ""]
     if "cwe" in r:
         c = r["cwe"]
         n = c["n_cve_with_cwe"]
         L += ["## Nhãn CWE", "",
               f"- Số CWE khác nhau: **{c['n_distinct_cwe']}**; CVE có nhãn CWE: **{n:,}**",
-              f"- `NVD-CWE-Other`: {c['nonspecific']['NVD-CWE-Other']:,} CVE · `NVD-CWE-noinfo`: "
+              f"- `NVD-CWE-Other`: {c['nonspecific']['NVD-CWE-Other']:,} CVE , `NVD-CWE-noinfo`: "
               f"{c['nonspecific']['NVD-CWE-noinfo']:,} CVE",
               f"- CVE **chỉ** có nhãn không cụ thể: **{c['cve_only_nonspecific']:,}** ({pct(c['cve_only_nonspecific'], n)})",
               f"- CVE trong `fixes` không có CWE: {c['fixes_cve_without_cwe']:,}",
@@ -160,7 +160,7 @@ def to_markdown(r, manifest):
           f"- Commit không có file_change: {cm['commits_without_file_change']:,}",
           f"- Cùng hash xuất hiện ở nhiều repo (fork): {cm['same_hash_multiple_repos']:,}",
           f"- Merge commit: {cm.get('merge_commits', '-')}",
-          f"- Số file / commit: {cm['files_per_commit']} · commit > 10 file (nghi tangled): {cm['commits_gt_10_files']:,}",
+          f"- Số file / commit: {cm['files_per_commit']} , commit > 10 file (nghi tangled): {cm['commits_gt_10_files']:,}",
           "", "| Repo | Số commit |", "|---|---:|"]
     L += [f"| {u} | {n:,} |" for u, n in cm["top_repos"]]
     fc = r["file_change"]
