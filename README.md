@@ -1,9 +1,9 @@
-# DT073 – Trích cặp mã trước/sau sửa lỗi (Hunks) từ CVEfixes và Phân loại CWE
+# DT073 - Trích cặp mã trước/sau sửa lỗi (Hunks) từ CVEfixes và Phân loại CWE
 
-Gói tái lập hoàn chỉnh cho đề tài **DT073**: Xây dựng pipeline xử lý dữ liệu có kiểm chứng từ bộ dữ liệu công khai **CVEfixes v1.0.8**, trích xuất cặp mã nguồn trước/sau sửa lỗi ở mức hunk, khử trùng lặp 3 mức, chia tập chống rò rỉ dữ liệu (`project split` & `time split`), huấn luyện – đánh giá phân loại đa lớp CWE và đối chiếu định lượng với các nhận định của bài báo khảo sát nền tảng:
+Gói tái lập hoàn chỉnh cho đề tài **DT073**: Xây dựng pipeline xử lý dữ liệu có kiểm chứng từ bộ dữ liệu công khai **CVEfixes v1.0.8**, trích xuất cặp mã nguồn trước/sau sửa lỗi ở mức hunk, khử trùng lặp 3 mức, chia tập chống rò rỉ dữ liệu (`project split` & `time split`), huấn luyện - đánh giá phân loại đa lớp CWE và đối chiếu định lượng với các nhận định của bài báo khảo sát nền tảng:
 
 - **Bài báo nền tảng:** C. Liang, Q. Wei, J. Du, Y. Wang, Z. Jiang, *"Survey of source code vulnerability analysis based on deep learning"*, Computers & Security, Vol. 148, 2025, 104098, doi:`10.1016/j.cose.2024.104098`.
-- **Bộ dữ liệu gốc:** G. Bhandari, A. Naseer, L. Moonen, *"CVEfixes: Automated Collection of Vulnerabilities and Their Fixes from Open-Source Software"*, PROMISE '21, doi:`10.1145/3475960.3475985` – phát hành trên Zenodo (`v1.0.8`, doi:`10.5281/zenodo.13118970`) theo giấy phép **CC BY 4.0**.
+- **Bộ dữ liệu gốc:** G. Bhandari, A. Naseer, L. Moonen, *"CVEfixes: Automated Collection of Vulnerabilities and Their Fixes from Open-Source Software"*, PROMISE '21, doi:`10.1145/3475960.3475985` - phát hành trên Zenodo (`v1.0.8`, doi:`10.5281/zenodo.13118970`) theo giấy phép **CC BY 4.0**.
 
 ---
 
@@ -30,7 +30,7 @@ python -m venv .venv
 
 ---
 
-## 3. Chạy Toàn bộ Pipeline bằng 1 Lệnh (Bước 2 → Bước 8)
+## 3. Chạy Toàn bộ Pipeline bằng 1 Lệnh (Bước 2 -> Bước 8)
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\run_all.ps1
@@ -78,7 +78,7 @@ Macro-F1 / Top-3 của từng lần chạy, so với `metrics.json` và chạy k
 ## 4. Tóm tắt Kết quả Thực nghiệm Chính
 
 ### 4.1. Các chỉ số Chất lượng Bộ dữ liệu (`data/processed/summary.json`)
-- **Coverage (D3)**: Từ `51.342` bản ghi `file_change` → lọc 9 ngôn ngữ (`PHP, C, JavaScript, Python, Java, TypeScript, C++, Go, Ruby`), bỏ file `ADD/DELETE`, bỏ tangled commit ($>9$ file mã nguồn) và file $>500$ dòng đổi → còn **18.580 file hợp lệ (36,19%)** → tách được **40.254 hunk hợp lệ** → lọc đại diện gần trùng và nhãn đơn thuộc Top-17 CWE ($\ge 500$ hunk/lớp) → **17.642 hunk mô hình hóa** (`19.553` hunk nếu không khử trùng lặp).
+- **Coverage (D3)**: Từ `51.342` bản ghi `file_change` -> lọc 9 ngôn ngữ (`PHP, C, JavaScript, Python, Java, TypeScript, C++, Go, Ruby`), bỏ file `ADD/DELETE`, bỏ tangled commit ($>9$ file mã nguồn) và file $>500$ dòng đổi -> còn **18.580 file hợp lệ (36,19%)** -> tách được **40.254 hunk hợp lệ** -> lọc đại diện gần trùng và nhãn đơn thuộc Top-17 CWE ($\ge 500$ hunk/lớp) -> **17.642 hunk mô hình hóa** (`19.553` hunk nếu không khử trùng lặp).
 - **Duplicate Rate 3 mức (RQ2)**: Exact = **2,42%** (39.280 cụm) < Normalized (tree-sitter) = **7,83%** (37.103 cụm) < Near-duplicate (MinHash Jaccard $\ge 0,90$) = **9,09%** (36.595 cụm).
 - **Label Quality (RQ3 & D5)**: **12,94%** hunk mang nhãn không cụ thể (`NVD-CWE-Other/noinfo`), **4,95%** đa nhãn, **168 cụm near-dup (1.037 hunk)** xung đột nhãn CWE giữa các CVE.
 - **Xác thực trực tuyến 100 commit (D4)**: **94,0%** commit tồn tại trên repo gốc; **100,0%** (93/93) khớp tập file thay đổi (`results/validate_online.json`).
@@ -88,7 +88,7 @@ Macro-F1 / Top-3 của từng lần chạy, so với `metrics.json` và chạy k
 
 | Exp | Cấu hình (`Split` / `Đặc trưng` / `Mô hình`) | Macro-F1 (Chính) | Weighted-F1 | MCC | Top-3 Acc | Accuracy | Train (s) |
 |---|---|---:|---:|---:|---:|---:|---:|
-| **E0** | `project` / `—` / `Dummy (stratified)` | 0,0572 ± 0,0024 | 0,0972 ± 0,0022 | -0,0002 ± 0,0021 | 0,1898 ± 0,0016 | 0,0988 ± 0,0020 | 0,02 |
+| **E0** | `project` / `-` / `Dummy (stratified)` | 0,0572 ± 0,0024 | 0,0972 ± 0,0022 | -0,0002 ± 0,0021 | 0,1898 ± 0,0016 | 0,0988 ± 0,0020 | 0,02 |
 | **E1** | `random_nodedup` / `before` / `TF-IDF + LR` | 0,6164 ± 0,0095 | 0,6543 ± 0,0080 | 0,6160 ± 0,0092 | 0,8364 ± 0,0034 | 0,6549 ± 0,0086 | 43,14 |
 | **E2** | `random` (dedup) / `before` / `TF-IDF + LR` | 0,5792 ± 0,0018 | 0,6153 ± 0,0024 | 0,5732 ± 0,0029 | 0,8144 ± 0,0070 | 0,6170 ± 0,0035 | 45,37 |
 | **E3** | **`project` (dedup) / `before` / `TF-IDF + LR` (Baseline)** | **0,2154 ± 0,0048** | **0,3199 ± 0,0056** | **0,2553 ± 0,0072** | **0,5884 ± 0,0024** | **0,3280 ± 0,0146** | **40,58** |
@@ -98,7 +98,7 @@ Macro-F1 / Top-3 của từng lần chạy, so với `metrics.json` và chạy k
 | **E7** | `time` (test $\ge 2023$) / `patch_norm` / `TF-IDF + LR` | 0,2526 ± 0,0108 | 0,4085 ± 0,0139 | 0,3176 ± 0,0165 | 0,6488 ± 0,0070 | 0,4125 ± 0,0162 | 131,81 |
 
 - **Kiểm định M2 (E5 vs E3)**: $\Delta\text{Macro-F1} = \mathbf{+0,0391}$ (+18,2% tương đối), CI 95% paired bootstrap dương và McNemar $p \le 10^{-5}$ ở **cả 3 seed**.
-- **Kiểm định M5 / RQ4 (E2 vs E3)**: Chia ngẫu nhiên làm thổi phồng `Macro-F1` thêm $\mathbf{+0,3639}$ điểm (cao gấp **2,69 lần** chia theo dự án) do rò rỉ 918–948 repo và 1.703–1.742 CVE giữa train và test.
+- **Kiểm định M5 / RQ4 (E2 vs E3)**: Chia ngẫu nhiên làm thổi phồng `Macro-F1` thêm $\mathbf{+0,3639}$ điểm (cao gấp **2,69 lần** chia theo dự án) do rò rỉ 918-948 repo và 1.703-1.742 CVE giữa train và test.
 
 ---
 
@@ -134,14 +134,14 @@ DT073/
 
 ## 6. Trạng thái Hoàn thành
 
-- [x] **Bước 1** – Phiếu tái lập bài báo khảo sát & bảng ánh xạ (`mapping_paper.md`)
-- [x] **Bước 2** – Tải CVEfixes v1.0.8, kiểm tra MD5/SHA-256 (`data/MANIFEST.json`), dựng SQLite DB nén lossless & báo cáo dữ liệu (`data/reports/data_quality.md`)
-- [x] **Bước 3** – Môi trường ảo tái lập (`.venv`), `requirements-lock.txt`, `results/env.json`
-- [x] **Bước 4** – EDA 2 tầng (`results/eda/`), `THREAT_MODEL.md`, `PREREGISTRATION.md` (commit trước huấn luyện)
-- [x] **Bước 5** – Pipeline trích xuất hunk, chuẩn hóa tree-sitter, dedup 3 mức, split chống rò rỉ, xác thực online 100 commit (D4), mẫu audit 200 hunk (D5), Baseline & Biến thể + **74 bài test (`pytest` 100% pass)**
-- [x] **Bước 6** – Hoàn tất 24 lần chạy ma trận thí nghiệm `E0..E7 × 3 seed` (`results/experiments/`)
-- [x] **Bước 7** – Đánh giá thống kê Bootstrap CI 95%, Paired Bootstrap, McNemar, ma trận nhầm lẫn, phân tích 50 mẫu lỗi (`results/evaluation/`) & cập nhật `mapping_paper.md`
-- [x] **Bước 8** – Đóng gói tái lập (`run_all.ps1`, `scripts/demo_predict.py`, `README.md`, báo cáo đầy đủ)
+- [x] **Bước 1** - Phiếu tái lập bài báo khảo sát & bảng ánh xạ (`mapping_paper.md`)
+- [x] **Bước 2** - Tải CVEfixes v1.0.8, kiểm tra MD5/SHA-256 (`data/MANIFEST.json`), dựng SQLite DB nén lossless & báo cáo dữ liệu (`data/reports/data_quality.md`)
+- [x] **Bước 3** - Môi trường ảo tái lập (`.venv`), `requirements-lock.txt`, `results/env.json`
+- [x] **Bước 4** - EDA 2 tầng (`results/eda/`), `THREAT_MODEL.md`, `PREREGISTRATION.md` (commit trước huấn luyện)
+- [x] **Bước 5** - Pipeline trích xuất hunk, chuẩn hóa tree-sitter, dedup 3 mức, split chống rò rỉ, xác thực online 100 commit (D4), mẫu audit 200 hunk (D5), Baseline & Biến thể + **74 bài test (`pytest` 100% pass)**
+- [x] **Bước 6** - Hoàn tất 24 lần chạy ma trận thí nghiệm `E0..E7 × 3 seed` (`results/experiments/`)
+- [x] **Bước 7** - Đánh giá thống kê Bootstrap CI 95%, Paired Bootstrap, McNemar, ma trận nhầm lẫn, phân tích 50 mẫu lỗi (`results/evaluation/`) & cập nhật `mapping_paper.md`
+- [x] **Bước 8** - Đóng gói tái lập (`run_all.ps1`, `scripts/demo_predict.py`, `README.md`, báo cáo đầy đủ)
 
 ---
 
