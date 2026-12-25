@@ -1,4 +1,4 @@
-# EDA – Giai đoạn A (cấp file)
+# EDA - Giai đoạn A (cấp file)
 
 ## A1. Chọn ngôn ngữ
 Quy tắc: Ngôn ngữ LẬP TRÌNH, có grammar tree-sitter, ≥ 1 500 file_change trong CVEfixes.

@@ -1,4 +1,4 @@
-"""Bước 5b – Validate commits.
+"""Bước 5b - Validate commits.
 
 (1) Kiểm tra OFFLINE trên metadata: gán `status` = "ok" hoặc lý do loại (lý do ĐẦU TIÊN theo thứ tự
     ưu tiên -> dùng vẽ phễu coverage). Mọi ngưỡng lấy từ configs/base.yaml -> validate.
@@ -115,7 +115,7 @@ def _kill_tree(proc: subprocess.Popen) -> None:
 
 def verify_commit_online(repo_url: str, sha: str, timeout: int = 30, tree_timeout: int = 20) -> dict:
     """Kiểm tra 2 tầng, KHÔNG checkout/chạy mã:
-      (1) commit tồn tại: fetch chỉ đối tượng commit (--filter=tree:0) – nhanh kể cả repo rất lớn;
+      (1) commit tồn tại: fetch chỉ đối tượng commit (--filter=tree:0) - nhanh kể cả repo rất lớn;
       (2) danh sách file thay đổi: fetch cây thư mục (--filter=blob:none, depth=2), timeout riêng;
           quá thời gian -> files=None, error="tree_timeout" (vẫn tính là tồn tại).
 

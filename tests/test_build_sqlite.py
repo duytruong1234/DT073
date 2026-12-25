@@ -1,4 +1,4 @@
-"""Test cho scripts/build_sqlite.py – chạy: python -m pytest tests/ -q  (hoặc python tests/test_build_sqlite.py)"""
+"""Test cho scripts/build_sqlite.py - chạy: python -m pytest tests/ -q  (hoặc python tests/test_build_sqlite.py)"""
 import io
 import os
 import sqlite3
@@ -7,7 +7,7 @@ import sys
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "scripts"))
 from build_sqlite import iter_statements, table_of  # noqa: E402
 
-# Mã nguồn có dấu ; cuối dòng, dấu nháy '' escape, CRLF và dòng trống – các ca dễ tách sai
+# Mã nguồn có dấu ; cuối dòng, dấu nháy '' escape, CRLF và dòng trống - các ca dễ tách sai
 CODE = "int main() {\r\n  char *s = 'x';\r\n  return 0;\r\n}\r\n"
 DUMP = (
     "PRAGMA foreign_keys=OFF;\n"

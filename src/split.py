@@ -1,9 +1,9 @@
-"""Bước 5e – Chia train/val/test chống rò rỉ (phục vụ RQ4: random vs project vs time).
+"""Bước 5e - Chia train/val/test chống rò rỉ (phục vụ RQ4: random vs project vs time).
 
 Nhóm rò rỉ (`leak_group`) = thành phần liên thông nối các mẫu có chung:
     repo (kể cả fork) · CVE · cụm gần trùng (dup_near)
 -> split "project" đảm bảo KHÔNG nhóm nào nằm ở cả train và test (mạnh hơn chỉ group theo repo,
-   vì cùng CVE được sửa ở nhiều fork – đã thấy trong CVEfixes, VD CVE-2008-1897 ở 8 fork Asterisk).
+   vì cùng CVE được sửa ở nhiều fork - đã thấy trong CVEfixes, VD CVE-2008-1897 ở 8 fork Asterisk).
 
 Mọi phép chia tất định theo seed.
 """
@@ -110,7 +110,7 @@ def make_splits(df: pd.DataFrame, cfg_split: dict, seed: int, label_col: str = "
 
 
 def leakage_report(df: pd.DataFrame, split_col: str) -> dict:
-    """Đếm phần tử dùng chung giữa train và test theo từng loại khóa – kiểm chứng chống rò rỉ."""
+    """Đếm phần tử dùng chung giữa train và test theo từng loại khóa - kiểm chứng chống rò rỉ."""
     tr, te = df[df[split_col] == "train"], df[df[split_col] == "test"]
 
     def flat(sub, col):

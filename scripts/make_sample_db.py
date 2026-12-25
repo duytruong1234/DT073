@@ -1,4 +1,4 @@
-"""Tạo CSDL MẪU từ phần đầu file zip (kể cả khi zip chưa tải xong) – chỉ để phát triển/kiểm thử code.
+"""Tạo CSDL MẪU từ phần đầu file zip (kể cả khi zip chưa tải xong) - chỉ để phát triển/kiểm thử code.
 
 Phần đầu SQL dump chứa bảng fixes, commits và một phần file_change (chưa có nhãn CWE).
 File zip chỉ được MỞ ĐỌC, không ảnh hưởng tiến trình đang tải.
@@ -79,7 +79,7 @@ def main():
         for stmt in iter_statements(text):
             loader.execute(stmt)
     except ValueError:
-        pass  # mẫu bị cắt giữa một câu lệnh – bình thường
+        pass  # mẫu bị cắt giữa một câu lệnh - bình thường
     loader.finish()
     con.close()
     print(f"OK {args.out}: {loader.rows}")

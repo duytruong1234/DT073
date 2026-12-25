@@ -5,8 +5,8 @@ Parser tự viết (không phụ thuộc unidiff) để chịu được diff l�
 mà ghi cảnh báo vào trường `warnings`.
 
 Mỗi hunk:
-    before  = dòng ngữ cảnh + dòng bị xóa   (mã TRƯỚC khi sửa – "vulnerable")
-    after   = dòng ngữ cảnh + dòng được thêm (mã SAU khi sửa – "fixed")
+    before  = dòng ngữ cảnh + dòng bị xóa   (mã TRƯỚC khi sửa - "vulnerable")
+    after   = dòng ngữ cảnh + dòng được thêm (mã SAU khi sửa - "fixed")
     removed / added = chỉ các dòng thay đổi
 """
 from __future__ import annotations
@@ -68,7 +68,7 @@ def parse_diff(diff: str | None) -> list[Hunk]:
             b, a, rem, add = [], [], [], []
             continue
         if cur is None:
-            # Dòng trước hunk đầu tiên (header diff --git, ---/+++ hoặc rác) – bỏ qua
+            # Dòng trước hunk đầu tiên (header diff --git, ---/+++ hoặc rác) - bỏ qua
             if bare.startswith(("diff ", "--- ", "+++ ", "index ", "new file", "deleted file",
                                 "similarity", "rename ", "old mode", "new mode", "Binary files")):
                 continue

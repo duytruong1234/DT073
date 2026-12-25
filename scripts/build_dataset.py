@@ -1,4 +1,4 @@
-"""Bước 5 – Create reproducible dataset: chạy toàn bộ pipeline theo configs/base.yaml.
+"""Bước 5 - Create reproducible dataset: chạy toàn bộ pipeline theo configs/base.yaml.
 
     .venv\\Scripts\\python scripts/build_dataset.py                       # DB đầy đủ
     .venv\\Scripts\\python scripts/build_dataset.py --db data/interim/sample.db --out data/interim/sample_out
@@ -174,7 +174,7 @@ def main():
             print(f"    seed {s}: project chung repo/cve/near = "
                   f"{[summary['leakage'][str(s)]['split_project'][k] for k in ('shared_repo', 'shared_cve', 'shared_dup_near')]}")
     else:
-        summary["leakage"] = "bỏ qua – chưa có đủ nhãn CWE (DB mẫu không có bảng cwe_classification)"
+        summary["leakage"] = "bỏ qua - chưa có đủ nhãn CWE (DB mẫu không có bảng cwe_classification)"
     timings["split_s"] = round(time.perf_counter() - t, 2)
     summary["timings"] = timings
 

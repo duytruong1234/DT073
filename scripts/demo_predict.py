@@ -1,4 +1,4 @@
-"""Bước 8 – Demo dự đoán Top-3 CWE từ một đoạn unified diff (hoặc hunk mẫu).
+"""Bước 8 - Demo dự đoán Top-3 CWE từ một đoạn unified diff (hoặc hunk mẫu).
 Chỉ phân tích tĩnh chuỗi diff bằng tree-sitter + TF-IDF (KHÔNG biên dịch/thực thi mã).
 
 Ví dụ chạy:

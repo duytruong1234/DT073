@@ -1,4 +1,4 @@
-"""Bước 5f – Mô hình phân loại CWE (Dummy, TF-IDF + LogisticRegression, LinearSVC, LightGBM)
+"""Bước 5f - Mô hình phân loại CWE (Dummy, TF-IDF + LogisticRegression, LinearSVC, LightGBM)
 và hàm tính đầy đủ các metric theo đăng ký trước (PREREGISTRATION.md §3, §5).
 
 Quy tắc bắt buộc:

@@ -32,7 +32,7 @@ IDENT_TYPES = {"identifier", "field_identifier", "type_identifier", "property_id
                "namespace_identifier", "statement_identifier", "package_identifier"}
 
 # Tên API/thư viện nhạy cảm bảo mật được GIỮ NGUYÊN khi chuẩn hóa (giống VulDeePecker: chỉ đổi
-# tên do người dùng đặt, giữ lời gọi thư viện). Danh sách xấp xỉ – ghi rõ là giới hạn trong báo cáo.
+# tên do người dùng đặt, giữ lời gọi thư viện). Danh sách xấp xỉ - ghi rõ là giới hạn trong báo cáo.
 KEEP_IDENTS = frozenset("""
 strcpy strncpy strcat strncat sprintf snprintf vsprintf vsnprintf gets fgets scanf sscanf fscanf
 memcpy memmove memset memcmp strlen strnlen strcmp strncmp strdup strndup strtok

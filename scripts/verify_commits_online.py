@@ -1,4 +1,4 @@
-"""Bước 5b (online) – Kiểm tra mẫu ngẫu nhiên commit của CVEfixes còn tồn tại trên repo gốc và
+"""Bước 5b (online) - Kiểm tra mẫu ngẫu nhiên commit của CVEfixes còn tồn tại trên repo gốc và
 danh sách file thay đổi có khớp CVEfixes không. Chỉ fetch lịch sử git (không checkout, không chạy mã).
 
     .venv\\Scripts\\python scripts/verify_commits_online.py --n 100 --seed 42

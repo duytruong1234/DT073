@@ -1,8 +1,8 @@
-"""Bước 5d – Khử trùng lặp 3 mức trên hunk (đo duplicate rate – metric bắt buộc của đề).
+"""Bước 5d - Khử trùng lặp 3 mức trên hunk (đo duplicate rate - metric bắt buộc của đề).
 
   exact      : trùng nguyên văn before+after
   normalized : trùng sau chuẩn hóa tree-sitter (bỏ comment/khoảng trắng, đổi định danh)
-  near       : gần trùng – MinHash LSH trên shingle token chuẩn hóa, Jaccard ≥ ngưỡng
+  near       : gần trùng - MinHash LSH trên shingle token chuẩn hóa, Jaccard ≥ ngưỡng
 
 Mỗi mức gán `dup_<level>` = id cụm (= hunk đại diện). Đại diện được chọn TẤT ĐỊNH:
 commit sớm nhất, rồi hunk_id nhỏ nhất (bản sửa gốc trước các bản fork/cherry-pick).
@@ -135,7 +135,7 @@ def duplicate_stats(df: pd.DataFrame, label_col: str | None = "label") -> dict:
 
 
 def cross_split_duplicates(df: pd.DataFrame, split_col: str, level: str = "normalized") -> dict:
-    """Số hunk test/val có bản trùng (cùng cụm) nằm trong train – đo rò rỉ do trùng lặp."""
+    """Số hunk test/val có bản trùng (cùng cụm) nằm trong train - đo rò rỉ do trùng lặp."""
     col = f"dup_{level}"
     train = set(df.loc[df[split_col] == "train", col])
     res = {}

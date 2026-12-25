@@ -1,4 +1,4 @@
-"""Unit test cho src/validate.py (offline) – mỗi lý do loại được kích hoạt đúng."""
+"""Unit test cho src/validate.py (offline) - mỗi lý do loại được kích hoạt đúng."""
 import pandas as pd
 import pytest
 

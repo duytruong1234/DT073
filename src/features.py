@@ -1,4 +1,4 @@
-"""Bước 5f – Trích xuất chuỗi token đầu vào cho TF-IDF theo đúng 3 chế độ đã đăng ký trước:
+"""Bước 5f - Trích xuất chuỗi token đầu vào cho TF-IDF theo đúng 3 chế độ đã đăng ký trước:
   * "before"     (E1, E2, E3): chỉ token thô của mã trước bản vá (before)
   * "patch"      (E4)        : before + after + dòng xóa (DEL_) + dòng thêm (ADD_) + section (SEC_) + LANG_
   * "patch_norm" (E5, E6, E7): E4 + chuỗi token chuẩn hóa tree-sitter (NB_, NA_, NDEL_, NADD_, CDEL_, CADD_)

@@ -1,4 +1,4 @@
-"""D5 – Audit chất lượng nhãn thủ công (label quality).
+"""D5 - Audit chất lượng nhãn thủ công (label quality).
 
 1) Lấy mẫu:   python scripts/label_audit.py sample --n 200 --seed 42
    -> results/label_audit/audit_sheet_A.csv, audit_sheet_B.csv (cùng mẫu, mỗi người 1 file, KHÔNG xem bài nhau)

@@ -44,7 +44,7 @@ def main() -> int:
     t3 = df[df["exp"] != "E0"]
     print(f"Sai lệch Top-3 lớn nhất (E1..E7): {(t3['top3'] - t3['top3_reported']).abs().max():.4f}")
 
-    print("\nMcNemar chính xác – E5 (biến thể) vs E3 (baseline), cùng tập test:")
+    print("\nMcNemar chính xác - E5 (biến thể) vs E3 (baseline), cùng tập test:")
     for seed in ["seed_42", "seed_123", "seed_2024"]:
         a = pd.read_csv(os.path.join(EXP_DIR, "E3", seed, "predictions.csv"))
         b = pd.read_csv(os.path.join(EXP_DIR, "E5", seed, "predictions.csv"))

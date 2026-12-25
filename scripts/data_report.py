@@ -1,8 +1,8 @@
 """Bước 2c: Thống kê chất lượng dữ liệu ban đầu của CVEfixes.db (chỉ dùng thư viện chuẩn).
 
 Đầu ra:
-    data/reports/data_quality.json   – số liệu thô (để so sánh/tái lập)
-    data/reports/data_quality.md     – bảng thống kê, chép vào chương Dữ liệu của báo cáo
+    data/reports/data_quality.json   - số liệu thô (để so sánh/tái lập)
+    data/reports/data_quality.md     - bảng thống kê, chép vào chương Dữ liệu của báo cáo
 
 Cách chạy:
     python scripts/data_report.py [--db data/db/CVEfixes.db]
@@ -103,7 +103,7 @@ def build(con):
              if a is not None and d is not None]
     fc["lines_changed_per_file"] = quantiles(churn)
 
-    # Trùng lặp sơ bộ: cùng nội dung diff (exact) – đo chính thức ở bước dedup trên hunk
+    # Trùng lặp sơ bộ: cùng nội dung diff (exact) - đo chính thức ở bước dedup trên hunk
     seen, dup, total = Counter(), 0, 0
     for (d,) in con.execute("SELECT diff FROM file_change WHERE diff IS NOT NULL AND trim(diff)<>''"):
         h = hashlib.sha1(d.encode("utf-8", "surrogatepass")).digest()
@@ -134,8 +134,8 @@ def to_markdown(r, manifest):
               f"| DOI | {manifest.get('doi')} |",
               f"| Giấy phép | {manifest.get('license')} |",
               f"| Ngày tải | {manifest.get('downloaded_at')} |",
-              f"| File gốc | `{f[0]}` – MD5 `{f[1].get('md5')}` – SHA‑256 `{f[1].get('sha256')}` |",
-              f"| CSDL dẫn xuất | `CVEfixes.db` – SHA‑256 `{db.get('sha256')}` – cột nén: {db.get('compressed_columns')} |",
+              f"| File gốc | `{f[0]}` - MD5 `{f[1].get('md5')}` - SHA-256 `{f[1].get('sha256')}` |",
+              f"| CSDL dẫn xuất | `CVEfixes.db` - SHA-256 `{db.get('sha256')}` - cột nén: {db.get('compressed_columns')} |",
               ""]
     L += ["## Số dòng theo bảng", "", "| Bảng | Số dòng |", "|---|---:|"]
     L += [f"| {t} | {n:,} |" for t, n in r["row_counts"].items()]

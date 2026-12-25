@@ -8,8 +8,8 @@
 | DOI | 10.5281/zenodo.4476563 |
 | Giấy phép | CC BY 4.0 (dữ liệu), MIT (mã nguồn thu thập) |
 | Ngày tải | 2026-10-19T03:07:15 |
-| File gốc | `CVEfixes_v1.0.8.zip` – MD5 `4586a358977acfa4c60b1a2cdd096221` – SHA‑256 `6acd55aaeb7ffcfc20fdcebf7df88d206f9892ef64b0f2a2e06864d5b44b3a83` |
-| CSDL dẫn xuất | `CVEfixes.db` – SHA‑256 `c51f67d8433efbfb3ad40b542d8ffb98a9c3d4fe72d7c916cff3b0f79751245d` – cột nén: {'file_change': ['code_after', 'code_before', 'diff_parsed'], 'method_change': ['code']} |
+| File gốc | `CVEfixes_v1.0.8.zip` - MD5 `4586a358977acfa4c60b1a2cdd096221` - SHA-256 `6acd55aaeb7ffcfc20fdcebf7df88d206f9892ef64b0f2a2e06864d5b44b3a83` |
+| CSDL dẫn xuất | `CVEfixes.db` - SHA-256 `c51f67d8433efbfb3ad40b542d8ffb98a9c3d4fe72d7c916cff3b0f79751245d` - cột nén: {'file_change': ['code_after', 'code_before', 'diff_parsed'], 'method_change': ['code']} |
 
 ## Số dòng theo bảng
 

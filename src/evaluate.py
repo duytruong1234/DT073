@@ -1,4 +1,4 @@
-"""Bước 7 – Thống kê thực nghiệm: Bootstrap CI 95% (1 000 lần), Paired Bootstrap ΔMacro-F1,
+"""Bước 7 - Thống kê thực nghiệm: Bootstrap CI 95% (1 000 lần), Paired Bootstrap ΔMacro-F1,
 kiểm định McNemar, phân tích cặp CWE cha-con và phân loại nguyên nhân lỗi (M0..M6).
 """
 from __future__ import annotations

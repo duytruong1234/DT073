@@ -1,4 +1,4 @@
-"""Bước 4 – EDA có căn cứ cho các quyết định trước khi huấn luyện.
+"""Bước 4 - EDA có căn cứ cho các quyết định trước khi huấn luyện.
 
 Giai đoạn A (cấp file, đọc DB):  chọn ngôn ngữ, ngưỡng tangled commit, privacy trong metadata.
 Giai đoạn B (cấp hunk, đọc kết quả build_dataset): top-K CWE, mốc time split, mất cân bằng,
@@ -36,7 +36,7 @@ from normalize import LANG_MAP  # noqa: E402
 from utils import load_config  # noqa: E402
 
 OUT = os.path.join("results", "eda")
-# Ngôn ngữ đánh dấu/cấu hình – không phải ngôn ngữ lập trình
+# Ngôn ngữ đánh dấu/cấu hình - không phải ngôn ngữ lập trình
 NON_PROGRAMMING = {"Markdown", "HTML", "CSS", "JSON", "YAML", "XML", "Text", "unknown", "Batchfile", "TeX",
                    "SQL", "Makefile", "Dockerfile", "reStructuredText", "INI", "TOML", "SVG", "Jupyter Notebook"}
 
@@ -73,7 +73,7 @@ def md_table(df, floatfmt="{:.3f}"):
 # ------------------------------------------------------------------ giai đoạn A ----
 def stage_a(cfg):
     con = connect(cfg["paths"]["db"])
-    res, md = {"rules": RULES}, ["# EDA – Giai đoạn A (cấp file)", ""]
+    res, md = {"rules": RULES}, ["# EDA - Giai đoạn A (cấp file)", ""]
 
     # A1. Ngôn ngữ
     files = load_candidates(con)
@@ -94,7 +94,7 @@ def stage_a(cfg):
     md += ["## A1. Chọn ngôn ngữ", f"Quy tắc: {RULES['languages']}.", "", md_table(lang.head(20)), "",
            f"**Chọn:** {', '.join(chosen)}", "", "![](A1_languages.png)", ""]
 
-    # A2. Tangled commit – đếm file MÃ NGUỒN (theo ngôn ngữ đã chọn) mỗi commit
+    # A2. Tangled commit - đếm file MÃ NGUỒN (theo ngôn ngữ đã chọn) mỗi commit
     files = load_candidates(con, code_languages=chosen)
     sel = files[files["lang"].isin(chosen) & ~files["change_type"].astype(str).str.endswith(("ADD", "DELETE"))]
     per_commit = files.groupby("hash")["n_code_files_in_commit"].first()
@@ -148,7 +148,7 @@ def stage_a(cfg):
 def stage_b(cfg, run_dir):
     hk = pd.read_parquet(os.path.join(run_dir, "hunks.parquet"))
     summary = json.load(open(os.path.join(run_dir, "summary.json"), encoding="utf-8"))
-    res, md = {"rules": RULES, "run": run_dir}, ["# EDA – Giai đoạn B (cấp hunk)", ""]
+    res, md = {"rules": RULES, "run": run_dir}, ["# EDA - Giai đoạn B (cấp hunk)", ""]
     reps = hk[hk["is_rep_near"]]
     lab = reps[reps["label"].notna()]
 
@@ -195,7 +195,7 @@ def stage_b(cfg, run_dir):
     plt.bar(by_year.index.astype(int), by_year.values, color=["tab:orange" if y >= cutoff else "tab:blue" for y in by_year.index])
     plt.title(f"Hunk top-K theo năm commit (cam = test, cutoff {cutoff})"); savefig("B2_time.png")
     md += ["## B2. Mốc time split", f"Quy tắc: {RULES['time_cutoff']}.", "",
-           f"**Chọn cutoff = {cutoff}** → test chiếm {tail.loc[cutoff]:.1%} hunk top-K.", "", "![](B2_time.png)", ""]
+           f"**Chọn cutoff = {cutoff}** -> test chiếm {tail.loc[cutoff]:.1%} hunk top-K.", "", "![](B2_time.png)", ""]
 
     # B3. Kích thước hunk
     size = (hk["n_context"] + hk["n_removed"] + hk["n_added"])
@@ -225,7 +225,7 @@ def stage_b(cfg, run_dir):
     res["leakage"] = leak
     if isinstance(leak, dict):
         rows = [{"split": s, **{k2: v for k2, v in r.items()}} for s, r in leak.items()]
-        md += ["## B5. Rò rỉ train–test theo chiến lược chia", "", md_table(pd.DataFrame(rows)), ""]
+        md += ["## B5. Rò rỉ train-test theo chiến lược chia", "", md_table(pd.DataFrame(rows)), ""]
     res["privacy_hunks"] = summary.get("privacy")
     md += ["## B6. Privacy trong hunk", "", f"- {summary.get('privacy')}", ""]
     return res, md

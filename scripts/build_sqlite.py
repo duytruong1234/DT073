@@ -6,8 +6,8 @@ ra ổ đĩa. Tương đương lệnh gốc trong INSTALL.md của CVEfixes:
 
 Khác biệt duy nhất (mặc định, có thể tắt bằng --no-compress): các cột mã nguồn rất lớn
 (file_change.code_before / code_after / diff_parsed, method_change.code) được lưu dưới
-dạng BLOB nén zlib – KHÔNG MẤT DỮ LIỆU. Lý do: 2 cột code_before/code_after chiếm ~90%
-dung lượng; DB không nén ước tính ~65 GB, nén còn khoảng 15–20 GB.
+dạng BLOB nén zlib - KHÔNG MẤT DỮ LIỆU. Lý do: 2 cột code_before/code_after chiếm ~90%
+dung lượng; DB không nén ước tính ~65 GB, nén còn khoảng 15-20 GB.
 Đọc lại bằng hàm unz() trong src/cvefixes_db.py.
 
 Cách chạy:
@@ -62,7 +62,7 @@ INDEXES = {
 
 # Số liệu công bố trên Zenodo cho v1.0.8 (để đối chiếu sau khi nạp)
 # Lưu ý: README CVEfixes ghi "138974 functions" = số HÀM; bảng method_change lưu mỗi phiên bản hàm thành 1 dòng
-# (before_change = True/False) nên số dòng thực tế là 277.948 – KHÔNG phải nạp trùng (mọi method_change_id đều khác nhau).
+# (before_change = True/False) nên số dòng thực tế là 277.948 - KHÔNG phải nạp trùng (mọi method_change_id đều khác nhau).
 EXPECTED = {"commits": 12107, "cve": 11873, "file_change": 51342, "method_change": 138974}
 
 RE_CREATE = re.compile(r'^CREATE TABLE (?:IF NOT EXISTS )?"?([^"\s(]+)"?')
@@ -119,7 +119,7 @@ def iter_statements(text_stream):
                 yield stmt
                 buf = []
     if buf and "".join(buf).strip():
-        raise ValueError("Dump kết thúc giữa chừng một câu lệnh – file có thể bị hỏng.")
+        raise ValueError("Dump kết thúc giữa chừng một câu lệnh - file có thể bị hỏng.")
 
 
 def table_of(stmt):
@@ -158,7 +158,7 @@ class DumpLoader:
         self.staged = {}     # bảng -> câu lệnh chuyển dữ liệu (đã nén) sang bảng chính
         self.pending = {}    # bảng -> số dòng đang chờ trong bảng tạm
         self.rows, self.skipped = {}, {}
-        self.created = set()  # bảng được CREATE trong dump – chỉ cho INSERT vào các bảng này
+        self.created = set()  # bảng được CREATE trong dump - chỉ cho INSERT vào các bảng này
         register_functions(con)
 
     def _setup_stage(self, table):
@@ -285,7 +285,7 @@ def main():
         loader.finish()
     except Exception:
         con.close()
-        print("\nLỖI – đã dừng. File dở dang:", partial)
+        print("\nLỖI - đã dừng. File dở dang:", partial)
         raise
     print(f"\n  Xong {n_stmt:,} câu lệnh trong {(time.time() - t0) / 60:.1f} phút.")
 

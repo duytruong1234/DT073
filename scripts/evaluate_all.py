@@ -1,4 +1,4 @@
-"""Bước 7 – Tổng hợp đánh giá toàn diện (M0..M6):
+"""Bước 7 - Tổng hợp đánh giá toàn diện (M0..M6):
   * Bootstrap CI 95% (1 000 lần) cho mọi (Exp, seed)
   * Mean ± std qua 3 seed + kiểm tra độ ổn định (M3: std <= 0.02)
   * Paired bootstrap ΔMacro-F1 + kiểm định McNemar cho M1 (E3 vs E0), M2 (E5 vs E3), Ablation (E4 vs E3, E5 vs E4, E6 vs E5)
@@ -283,13 +283,13 @@ def main():
     _plot_cm(
         np.array(m_e3_42["confusion_matrix"]),
         m_e3_42["classes"],
-        "Confusion Matrix – E3 Baseline (Project Split, Seed 42)",
+        "Confusion Matrix - E3 Baseline (Project Split, Seed 42)",
         os.path.join(args.out, "cm_E3_seed42.png"),
     )
     _plot_cm(
         np.array(m_e5_42["confusion_matrix"]),
         m_e5_42["classes"],
-        "Confusion Matrix – E5 Main Variant (Project Split, Seed 42)",
+        "Confusion Matrix - E5 Main Variant (Project Split, Seed 42)",
         os.path.join(args.out, "cm_E5_seed42.png"),
     )
 

@@ -1,11 +1,11 @@
-"""Bước 5a – Download metadata: đọc CVEfixes.db -> bảng ứng viên cấp file (mỗi dòng = 1 file_change).
+"""Bước 5a - Download metadata: đọc CVEfixes.db -> bảng ứng viên cấp file (mỗi dòng = 1 file_change).
 
 Xử lý các quan hệ nhiều-nhiều của CVEfixes (đã thấy trong dữ liệu thật):
   * 1 commit sửa nhiều CVE, 1 CVE có nhiều CWE  -> gộp thành danh sách `cve_ids`, `cwe_ids`
   * cùng 1 hash xuất hiện ở nhiều repo (fork)   -> `repo_urls` (danh sách), `repo_url` = repo chuẩn
-    (file_change không có cột repo_url nên không phân biệt được fork – ghi lại để chống rò rỉ)
+    (file_change không có cột repo_url nên không phân biệt được fork - ghi lại để chống rò rỉ)
 
-KHÔNG đọc code_before/code_after ở bước này (cột nén, rất lớn) – chỉ đọc `diff`.
+KHÔNG đọc code_before/code_after ở bước này (cột nén, rất lớn) - chỉ đọc `diff`.
 """
 from __future__ import annotations
 

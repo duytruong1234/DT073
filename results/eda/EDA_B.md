@@ -1,4 +1,4 @@
-# EDA – Giai đoạn B (cấp hunk)
+# EDA - Giai đoạn B (cấp hunk)
 
 ## B1. Top-K CWE & mất cân bằng lớp
 Quy tắc: Giữ CWE có ≥ 500 hunk đại diện (≈ ≥ 100 mẫu/lớp trong test 20%).
@@ -34,7 +34,7 @@ Quy tắc: Giữ CWE có ≥ 500 hunk đại diện (≈ ≥ 100 mẫu/lớp tro
 ## B2. Mốc time split
 Quy tắc: Năm nhỏ nhất sao cho phần hunk có nhãn từ năm đó trở đi ≤ 25% và gần 20% nhất.
 
-**Chọn cutoff = 2023** → test chiếm 16.1% hunk top-K.
+**Chọn cutoff = 2023** -> test chiếm 16.1% hunk top-K.
 
 ![](B2_time.png)
 
@@ -57,7 +57,7 @@ Quy tắc: Năm nhỏ nhất sao cho phần hunk có nhãn từ năm đó trở 
 
 ![](B4_duplicates.png)
 
-## B5. Rò rỉ train–test theo chiến lược chia
+## B5. Rò rỉ train-test theo chiến lược chia
 
 | split | n_train | n_test | shared_repo | shared_cve | shared_dup_exact | shared_dup_normalized | shared_dup_near | shared_leak_group |
 |---|---|---|---|---|---|---|---|---|
