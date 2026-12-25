@@ -1,10 +1,10 @@
 # THREAT MODEL - DT073
 
-> Phạm vi: pipeline trích cặp mã trước/sau từ CVEfixes và phân loại CWE.
-> Đề yêu cầu xác định **leakage, class imbalance, privacy, trust boundary** trước khi huấn luyện.
-> Số liệu căn cứ: `results/eda/EDA_A.md`, `results/eda/EDA_B.md`, `data/reports/data_quality.md`.
-> Hai loại "mối đe dọa": (1) đe dọa **tính hợp lệ của kết quả** (leakage, imbalance, label noise);
-> (2) đe dọa **an toàn hệ thống & dữ liệu** (trust boundary, privacy).
+Phạm vi: pipeline trích cặp mã trước/sau từ CVEfixes và phân loại CWE.
+Đề yêu cầu xác định **leakage, class imbalance, privacy, trust boundary** trước khi huấn luyện.
+Số liệu căn cứ: `results/eda/EDA_A.md`, `results/eda/EDA_B.md`, `data/reports/data_quality.md`.
+Hai loại "mối đe dọa": (1) đe dọa **tính hợp lệ của kết quả** (leakage, imbalance, label noise);
+(2) đe dọa **an toàn hệ thống & dữ liệu** (trust boundary, privacy).
 
 ## 1. Trust boundary
 

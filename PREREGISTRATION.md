@@ -1,8 +1,8 @@
 # ĐĂNG KÝ TRƯỚC: QUYẾT ĐỊNH & TIÊU CHÍ THÀNH CÔNG (Bước 4)
 
-> Đề yêu cầu: *"xác định leakage, class imbalance, privacy, trust boundary và **tiêu chí thành công trước khi huấn luyện/triển khai**"*.
-> Tài liệu này được **commit lên git trước khi chạy bất kỳ mô hình nào**. Mốc thời gian của commit là bằng chứng.
-> Mọi thay đổi sau đó phải ghi ở mục 7 (Nhật ký sửa đổi) kèm lý do. Kết quả không đạt cũng phải báo cáo.
+Đề yêu cầu: *"xác định leakage, class imbalance, privacy, trust boundary và **tiêu chí thành công trước khi huấn luyện/triển khai**"*.
+Tài liệu này được **commit lên git trước khi chạy bất kỳ mô hình nào**. Mốc thời gian của commit là bằng chứng.
+Mọi thay đổi sau đó phải ghi ở mục 7 (Nhật ký sửa đổi) kèm lý do. Kết quả không đạt cũng phải báo cáo.
 
 ## 1. Câu hỏi nghiên cứu & giả thuyết
 

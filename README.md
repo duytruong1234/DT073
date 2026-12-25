@@ -5,19 +5,15 @@ Gói tái lập hoàn chỉnh cho đề tài **DT073**: Xây dựng pipeline x�
 - **Bài báo nền tảng:** C. Liang, Q. Wei, J. Du, Y. Wang, Z. Jiang, *"Survey of source code vulnerability analysis based on deep learning"*, Computers & Security, Vol. 148, 2025, 104098, doi:`10.1016/j.cose.2024.104098`.
 - **Bộ dữ liệu gốc:** G. Bhandari, A. Naseer, L. Moonen, *"CVEfixes: Automated Collection of Vulnerabilities and Their Fixes from Open-Source Software"*, PROMISE '21, doi:`10.1145/3475960.3475985` - phát hành trên Zenodo (`v1.0.8`, doi:`10.5281/zenodo.13118970`) theo giấy phép **CC BY 4.0**.
 
----
-
 ## 1. Yêu cầu Hệ thống
 
 | Thành phần | Cấu hình tối thiểu / Đã kiểm thử (`results/env.json`) |
 |---|---|
 | **Hệ điều hành** | Windows 10/11 (PowerShell 5.1+ / PowerShell 7) |
 | **Python** | Python `3.12.10` |
-| **Git** | Git $\ge 2.40$ (dùng để kiểm tra trực tuyến lịch sử commit ở chế độ `--bare`) |
-| **Ổ đĩa trống** | $\ge 30$ GB (`CVEfixes_v1.0.8.zip`: 12,71 GB + `CVEfixes.db` nén cột mã lossless: 13,54 GB + dữ liệu xử lý: ~35 MB) |
-| **RAM** | $\ge 8$ GB (máy kiểm thử: Intel 12 luồng CPU, 16,89 GB RAM, **không cần GPU**) |
-
----
+| **Git** | Git >= 2.40 (dùng để kiểm tra trực tuyến lịch sử commit ở chế độ `--bare`) |
+| **Ổ đĩa trống** | >= 30 GB (`CVEfixes_v1.0.8.zip`: 12,71 GB + `CVEfixes.db` nén cột mã lossless: 13,54 GB + dữ liệu xử lý: ~35 MB) |
+| **RAM** | >= 8 GB (máy kiểm thử: Intel 12 luồng CPU, 16,89 GB RAM, **không cần GPU**) |
 
 ## 2. Cài đặt Môi trường Tái lập (Bước 3)
 
@@ -27,8 +23,6 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pytest -q
 .\.venv\Scripts\python.exe scripts/env_info.py
 ```
-
----
 
 ## 3. Chạy Toàn bộ Pipeline bằng 1 Lệnh (Bước 2 -> Bước 8)
 
@@ -73,13 +67,11 @@ Macro-F1 / Top-3 của từng lần chạy, so với `metrics.json` và chạy k
 .\.venv\Scripts\python.exe scripts/verify_metrics_from_predictions.py
 ```
 
----
-
 ## 4. Tóm tắt Kết quả Thực nghiệm Chính
 
 ### 4.1. Các chỉ số Chất lượng Bộ dữ liệu (`data/processed/summary.json`)
-- **Coverage (D3)**: Từ `51.342` bản ghi `file_change` -> lọc 9 ngôn ngữ (`PHP, C, JavaScript, Python, Java, TypeScript, C++, Go, Ruby`), bỏ file `ADD/DELETE`, bỏ tangled commit ($>9$ file mã nguồn) và file $>500$ dòng đổi -> còn **18.580 file hợp lệ (36,19%)** -> tách được **40.254 hunk hợp lệ** -> lọc đại diện gần trùng và nhãn đơn thuộc Top-17 CWE ($\ge 500$ hunk/lớp) -> **17.642 hunk mô hình hóa** (`19.553` hunk nếu không khử trùng lặp).
-- **Duplicate Rate 3 mức (RQ2)**: Exact = **2,42%** (39.280 cụm) < Normalized (tree-sitter) = **7,83%** (37.103 cụm) < Near-duplicate (MinHash Jaccard $\ge 0,90$) = **9,09%** (36.595 cụm).
+- **Coverage (D3)**: Từ `51.342` bản ghi `file_change` -> lọc 9 ngôn ngữ (`PHP, C, JavaScript, Python, Java, TypeScript, C++, Go, Ruby`), bỏ file `ADD/DELETE`, bỏ tangled commit (> 9 file mã nguồn) và file > 500 dòng đổi -> còn **18.580 file hợp lệ (36,19%)** -> tách được **40.254 hunk hợp lệ** -> lọc đại diện gần trùng và nhãn đơn thuộc Top-17 CWE (>= 500 hunk/lớp) -> **17.642 hunk mô hình hóa** (`19.553` hunk nếu không khử trùng lặp).
+- **Duplicate Rate 3 mức (RQ2)**: Exact = **2,42%** (39.280 cụm) < Normalized (tree-sitter) = **7,83%** (37.103 cụm) < Near-duplicate (MinHash Jaccard >= 0,90) = **9,09%** (36.595 cụm).
 - **Label Quality (RQ3 & D5)**: **12,94%** hunk mang nhãn không cụ thể (`NVD-CWE-Other/noinfo`), **4,95%** đa nhãn, **168 cụm near-dup (1.037 hunk)** xung đột nhãn CWE giữa các CVE.
 - **Xác thực trực tuyến 100 commit (D4)**: **94,0%** commit tồn tại trên repo gốc; **100,0%** (93/93) khớp tập file thay đổi (`results/validate_online.json`).
 - **Tính tất định & Chống rò rỉ (D1 & D2)**: Chạy lại `build_dataset.py` cho SHA-256 trùng khớp 100% (`hunks.parquet`: `8db011193ba56076e6488003f1a84e43c2dfb4cbc3b171cadd177dad0e998e4a`); `split_project` đảm bảo **0 repo, 0 CVE, 0 cụm near-dup** chung giữa train và test ở cả 3 seed.
@@ -95,12 +87,10 @@ Macro-F1 / Top-3 của từng lần chạy, so với `metrics.json` và chạy k
 | **E4** | `project` (dedup) / `patch` (`before+after+DEL/ADD`) / `LR` | 0,2537 ± 0,0032 | 0,3637 ± 0,0043 | 0,3028 ± 0,0054 | 0,6167 ± 0,0057 | 0,3748 ± 0,0052 | 84,72 |
 | **E5** | **`project` (dedup) / `patch_norm` (+ tree-sitter) / `LR` (Biến thể)** | **0,2545 ± 0,0014** | **0,3631 ± 0,0055** | **0,3002 ± 0,0081** | **0,6162 ± 0,0086** | **0,3698 ± 0,0081** | **130,64** |
 | **E6** | `project` (dedup) / `patch_norm` / `LinearSVC` | 0,2584 ± 0,0035 | 0,3673 ± 0,0082 | 0,3058 ± 0,0113 | 0,5935 ± 0,0112 | 0,3760 ± 0,0110 | 204,49 |
-| **E7** | `time` (test $\ge 2023$) / `patch_norm` / `TF-IDF + LR` | 0,2526 ± 0,0108 | 0,4085 ± 0,0139 | 0,3176 ± 0,0165 | 0,6488 ± 0,0070 | 0,4125 ± 0,0162 | 131,81 |
+| **E7** | `time` (test >= 2023) / `patch_norm` / `TF-IDF + LR` | 0,2526 ± 0,0108 | 0,4085 ± 0,0139 | 0,3176 ± 0,0165 | 0,6488 ± 0,0070 | 0,4125 ± 0,0162 | 131,81 |
 
-- **Kiểm định M2 (E5 vs E3)**: $\Delta\text{Macro-F1} = \mathbf{+0,0391}$ (+18,2% tương đối), CI 95% paired bootstrap dương và McNemar $p \le 10^{-5}$ ở **cả 3 seed**.
-- **Kiểm định M5 / RQ4 (E2 vs E3)**: Chia ngẫu nhiên làm thổi phồng `Macro-F1` thêm $\mathbf{+0,3639}$ điểm (cao gấp **2,69 lần** chia theo dự án) do rò rỉ 918-948 repo và 1.703-1.742 CVE giữa train và test.
-
----
+- **Kiểm định M2 (E5 vs E3)**: chênh lệch Macro-F1 = **+0,0391** (+18,2% tương đối), CI 95% paired bootstrap dương và McNemar p <= 10^-5 ở **cả 3 seed**.
+- **Kiểm định M5 / RQ4 (E2 vs E3)**: Chia ngẫu nhiên làm thổi phồng `Macro-F1` thêm **+0,3639** điểm (cao gấp **2,69 lần** chia theo dự án) do rò rỉ 918-948 repo và 1.703-1.742 CVE giữa train và test.
 
 ## 5. Cấu trúc Thư mục Gói Tái lập
 
@@ -130,8 +120,6 @@ DT073/
 └── run_all.ps1                  # Script chạy tự động toàn bộ pipeline từ đầu đến cuối
 ```
 
----
-
 ## 6. Trạng thái Hoàn thành
 
 - [x] **Bước 1** - Phiếu tái lập bài báo khảo sát & bảng ánh xạ (`mapping_paper.md`)
@@ -142,8 +130,6 @@ DT073/
 - [x] **Bước 6** - Hoàn tất 24 lần chạy ma trận thí nghiệm `E0..E7 × 3 seed` (`results/experiments/`)
 - [x] **Bước 7** - Đánh giá thống kê Bootstrap CI 95%, Paired Bootstrap, McNemar, ma trận nhầm lẫn, phân tích 50 mẫu lỗi (`results/evaluation/`) & cập nhật `mapping_paper.md`
 - [x] **Bước 8** - Đóng gói tái lập (`run_all.ps1`, `scripts/demo_predict.py`, `README.md`, báo cáo đầy đủ)
-
----
 
 ## 7. Tài nguyên Hình ảnh, Sơ đồ và Bảng biểu Đối chiếu với Báo cáo Word
 
